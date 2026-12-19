@@ -1,0 +1,17 @@
+[project]
+name = "assignment-05-rag"
+version = "0.1.0"
+description = "A simple document RAG pipeline built without a RAG framework."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "certifi>=2026.11.20",
+    "google-genai>=3.12.0",
+    "httpx>=0.29.0",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+    "sentence-transformers>=3.0",
+]
+
+[tool.uv]
+package = false
