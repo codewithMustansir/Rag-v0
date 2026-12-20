@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""CLI entry point: uv run ask.py "your question"."""
-import argparse
+#CLI entry point for asking questions over a document collection.
+import argparse #for parsing command-line arguments
 from pathlib import Path
 from dotenv import load_dotenv
 from src.loader import load_documents

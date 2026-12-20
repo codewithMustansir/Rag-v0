@@ -1,6 +1,7 @@
-"""Load text documents from a folder."""
+#Load text documents from a folder.
 from pathlib import Path
 
+#Supported file extensions for text documents
 SUPPORTED_EXTENSIONS = {".md", ".txt"}
 
 def load_documents(data_dir: str | Path) -> list[dict]:

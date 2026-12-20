@@ -1,6 +1,7 @@
-"""Cosine-similarity retrieval. Vectors are normalized by the embedder."""
+#Cosine-similarity retrieval. Vectors are normalized by the embedder.
 import numpy as np
 
+#Function to retrieve top-k most similar chunks based on cosine similarity
 def retrieve(query_vector: np.ndarray, chunks: list[dict],
              vectors: np.ndarray, top_k: int = 5,
              min_score: float = 0.30) -> list[dict]:

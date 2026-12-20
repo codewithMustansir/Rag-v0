@@ -1,4 +1,5 @@
-"""Character-based chunking with overlap."""
+#Character-based chunking with overlap
+#default chunk size is 800 characters with 150 character overlap
 def chunk_documents(documents: list[dict], chunk_size: int = 800,
                     overlap: int = 150) -> list[dict]:
     if chunk_size <= 0:
@@ -26,6 +27,7 @@ def chunk_documents(documents: list[dict], chunk_size: int = 800,
             start = end - overlap
     return chunks
 
+#function to extract the stem of a file path for generating chunk IDs
 def PathStem(filename: str) -> str:
     # Keep citation IDs compact and stable.
     from pathlib import Path

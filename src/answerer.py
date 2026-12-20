@@ -1,9 +1,9 @@
-"""Gemini answer generation with retries and optional OpenAI-compatible fallback."""
+#Gemini answer generation with retries and optional OpenAI-compatible fallback.
 import os, json, time
 from google import genai
 
-REFUSAL = "I don't know based on the provided documents."
-
+REFUSAL = "I don't know based on the provided documents." #refusal message for unsupported questions
+#function to generate answer using Gemini API with evidence and citations
 def _gemini_answer(question, retrieved):
     key = os.getenv("GEMINI_API_KEY")
     if not key:
@@ -31,6 +31,7 @@ Evidence:
                 "response_schema":schema,"temperature":0})
     return json.loads(response.text)
 
+#function to generate answer using fallback OpenAI-compatible API with evidence and citations
 def _fallback_answer(question, retrieved):
     import urllib.request
     key=os.getenv("FALLBACK_API_KEY")
@@ -52,6 +53,7 @@ Evidence: {evidence}"""
     with urllib.request.urlopen(req,timeout=45) as response:
         return json.loads(json.loads(response.read())["choices"][0]["message"]["content"])
 
+#function to answer question using retrieved documents, with retries and fallback
 def answer_question(question: str, retrieved: list[dict]) -> dict:
     if not retrieved: return {"answer":REFUSAL,"citations":[]}
     tries=max(1,int(os.getenv("GEMINI_RETRIES","3")))
