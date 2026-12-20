@@ -52,9 +52,15 @@ The `data/` directory includes 10 sample topic documents on WordPress, Shopify, 
 
 ## Configuration
 Set these variables in `.env`:
-- `LLM_API_KEY`: API key
-- `LLM_BASE_URL`: API root (default OpenAI)
-- `LLM_MODEL`: chat model name
+
+For Gemini
+- `GEMINI_API_KEY`: API key
+- `GEMINI_MODEL`: chat model name
+
+For Fallback LLM
+- `FALLBACK_API_KEY`: API key
+- `FALLBACK_BASE_URL`: API root (default OpenAI)
+- `FALLBACK_MODEL`: chat model name
 
 The app also accepts CLI parameters:
 
